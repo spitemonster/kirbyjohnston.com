@@ -1,5 +1,6 @@
 import './components'
 import ExternalIcon from '../icons/icon--external.svg?raw'
+import FileIcon from '../icons/icon--file.svg?raw'
 
 // make the computed font size easily available throughout
 window.fontSize = (): number => {
@@ -11,11 +12,13 @@ window.fontSize = (): number => {
     )
 }
 
-// add icon to external links
-function tagExternalLinks() {
+/**
+ * get all links from page content ( excluding navigation)
+ */
+function tagLinks() {
     const links: HTMLAnchorElement[] = Array.from(
         document.querySelectorAll(
-            'a:not(.work-card):not(.client-logo):not(nav a)'
+            'a:not(.work-card):not(.client-logo):not(nav a):not(.control-bar a)'
         )
     )
 
@@ -34,14 +37,11 @@ function tagExternalLinks() {
         ) {
             l.setAttribute('target', '_blank')
             l.classList.add('external')
-
-            if (
-                l.closest('.control-bar') != null ||
-                l.classList.contains('img--client-logo')
-            )
-                return
-            // if not in the control bar add an external icon
             l.innerHTML += ExternalIcon
+        } else if (linkUrl.href.includes('pdf')) {
+            l.setAttribute('target', '_blank');
+            l.classList.add('file');
+            l.innerHTML += FileIcon;
         }
     })
 }
@@ -68,6 +68,11 @@ function initFrameObserver() {
 
 window.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('initialized')
-    tagExternalLinks()
+    tagLinks()
     initFrameObserver()
+})
+
+window.addEventListener('toggleVisMode', () => {
+    const isLightMode = document.documentElement.dataset.theme === 'light';
+    document.documentElement.dataset.theme = isLightMode ? 'dark' : 'light';
 })
