@@ -30,19 +30,29 @@
 
     scroll-behavior: smooth;
     interpolate-size: allow-keywords;
+    color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
 }
 
 body {
-    --color-background: var(--color-white);
-    --color-foreground: var(--color-black);
-    --color-accent: var(--color-green);
-    --color-ob: var(--color-gray-light);
+    --color-background: light-dark(var(--color-white), var(--color-black));
+    --color-foreground: light-dark(var(--color-black), var(--color-white));
+    --color-accent: light-dark(var(--color-green), var(--color-green-light));
+    --color-ob: light-dark(var(--color-gray-light), var(--color-gray-dark));
     --transition-time: 0;
 
     font-family: var(--font-sans);
     background: var(--color-background);
     color: var(--color-foreground);
     font-size: clamp(1.13rem, 0.34vi + 1.04rem, 1.31rem);
+    font-weight: 400;
 
     transition:
         color var(--transition-time) ease,
@@ -58,23 +68,7 @@ body {
         font-size: 1.5em;
     }
 }
-
-body.light {
-    --color-background: var(--color-white);
-    --color-foreground: var(--color-black);
-    --color-accent: var(--color-green);
-    --color-ob: var(--color-gray-light);
-
-    font-weight: 400;
-}
-
-body.dark {
-    --color-background: var(--color-black);
-    --color-foreground: var(--color-white);
-    --color-accent: var(--color-green-light);
-    --color-ob: var(--color-gray-dark);
-}
-
+/* 
 @media (prefers-color-scheme: dark) {
     body {
         --color-background: var(--color-black);
@@ -91,15 +85,7 @@ body.dark {
         --color-accent: var(--color-green);
         --color-ob: var(--color-gray-light);
     }
-}
-
-body.light .icon--vis .light {
-    display: none;
-}
-
-body.dark .icon--vis .dark {
-    display: none;
-}
+} */
 
 main {
     background: inherit;
